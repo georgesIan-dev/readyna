@@ -1,0 +1,15 @@
+{
+    "name": "tc2-game-server",
+    "private": true,
+    "type": "module",
+    "description": "Multiplayer rooms for the hidden card games (Tong-its, Pusoy, Color Clash). Runs the rules from resources/js/game.",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "engines": {
+        "node": ">=18"
+    },
+    "dependencies": {
+        "ws": "^8.18.0"
+    }
+}

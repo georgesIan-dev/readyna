@@ -1,0 +1,15 @@
+# Render blueprint for the multiplayer card-game server (Tong-its, Pusoy, Color Clash).
+# It runs the rules in resources/js/game, so it deploys from the repository root.
+# After it is live, build the web app with VITE_GAME_SERVER_URL set to this service's URL
+# (for example wss://tc2-game-server.onrender.com) so the pages know where to connect.
+services:
+  - type: web
+    name: tc2-game-server
+    runtime: node
+    plan: free
+    buildCommand: cd game-server && npm ci
+    startCommand: node game-server/server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: '20'
